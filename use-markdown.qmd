@@ -1,0 +1,268 @@
+---
+title: "Use Markdown."
+subtitle: "F--- Powerpoint and Tableau!" 
+title-slide-attributes: 
+  data-background-image: img/data-analyst-sword.png
+  data-background-size: 60%
+  data-background-opacity: "0.6"
+author: "Christoph Safferling"
+format: 
+  revealjs:
+    theme: simple
+    smaller: true
+    embed-resources: true
+    navigation-mode: vertical
+    controls-layout: bottom-right
+    history: false
+    footer: "[Use Markdown. F--- Powerpoint.](https://gitlab-ncsa.ubisoft.org/csafferling/use-markdown)"
+---
+
+# Introduction {background-image="img/rabbit-hole.png" background-position="90% 90%" background-size="30%"}
+
+- Ubisoft "works" on Powerpoint and Tableau
+- However, you need not be constrained by these! 
+
+::: {.notes}
+- if you are used to coding your graphs, you will forever feel constrained when using a graphical solution 
+
+fonts: 
+https://stackoverflow.com/questions/73659027/quarto-howto-use-a-custom-webfont
+https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-using-locally-stored-fonts-in-themes
+:::
+
+
+# Trad. vs. Markdown 
+
+> "fun is not a productivity metric... but life is short"
+>
+> -- [{{< fa brands youtube >}} By Default](https://youtu.be/XRpHIa-2XCE?t=885)
+
+::: {layout-ncol=2}
+![](img/MJ-bad.png){.fragment}
+
+![](img/MJ-bad.png){.fragment}
+::: 
+
+
+::: {.notes}
+- Markdown is easy to learn and offers version control advantages
+- data and code can easily be updated when data is updated 
+:::
+
+
+# Separate content and design 
+
+- Improved reproducibility
+- Enhanced collaboration
+- Version Control simplicity
+- Easy debugging and troubleshooting
+- Streamlined documentation
+- Real-time updates and interactivity
+- Future-proof
+
+::: {.notes}
+- reproducibility
+  - Keeping code and data together ensures anyone can reproduce your results. 
+  - Simplifies the process of sharing and reproducing results, enhancing transparencey and creditbility. 
+- collaboration
+  - Collaborators can easily access and understand your work when everything is in one place.
+  - Streamlines the review process, enabling efficient collaboration and knowledge sharing.
+- version control 
+  - With code and data co-located, version control becomes straightforward.
+  - Git can track changes to both code and data, providing a clear history of project evolution.
+- debugging
+  - When issues arise, having code and data together simplifies debugging.
+  - Quick identification and resolution of problems, reducing project delays.
+- documentation 
+  - Narrative text can be seamlessly interwoven with code and data.
+  - Creates self-documenting projects, reducing the need for separate documentation.
+- updates 
+  - Changes to data or code are immediately reflected in the analysis or visualizations.
+  - Enables real-time updates and interactive dashboards for dynamic reporting.
+- future-proofing 
+  - Keeping code and data together ensures your projects remain accessible and maintainable in the long term.
+  - Avoids dependencies on specific software versions or proprietary formats.
+
+:::
+
+
+## Limitations of traditional tools
+
+- no separation of content and design 
+- not "git-able"
+  - no `git blame`: difficulty of tracking changes  
+  - risk of data loss
+  - loss of collaboration efficiency 
+  - no code review 
+- import/export limitations, especially in automation 
+
+
+## Powerpoint Limitations
+
+1. Static: limited interactivity 
+4. Design constraints 
+2. Version Control (beyond M365)
+5. Export Challenges
+
+::: {.notes}
+- design: always looks like powerpoint
+  - to be fair: Rmarkdown always looks bootstrap-y (or whatever CSS you use)
+  - but: power of the pretty, everyone thinks they can do Excel and Powerpoint!
+- VC: the power of `git blame`! 
+
+::: 
+
+
+## Tableau limitations
+
+2. It's expensive 
+3. Limited customization beyond built-in options 
+4. Data size constraints
+5. Collaboration difficulties
+
+
+# Markdown-based formats
+
+- Markdown, RMarkdown, Jupyter, Org-mode, oh my! 
+- Simple syntax 
+- Text-editor-friendly  
+- [Convert](https://pandoc.org/) to a plethora of output formats (HTML, PDF, etc.)
+- RMarkdown (or Jupyter): combines R code and Markdown
+  - create interactive reports (html), dashboards (shiny), and presentations (reveal.js)
+
+::: {.notes}
+- Introduce Markdown as a lightweight, versatile alternative
+- Improved collaboration, version control, and reproducibility
+- Enhanced flexibility, interactivity, and integration
+- separation of content and design/style 
+
+:::
+
+
+# Quarto
+
+- [Quarto - The next level of document authoring](https://quarto.org/)
+  - See lots of documentation at [RConf 2022: Getting started with Quarto](https://rstudio-conf-2022.github.io/get-started-quarto/)
+- reproducible, dynamic content 
+  - Python, R, Julia, Observable (D3 js)
+- automation: code-first approach
+- export to [Confluence](https://quarto.org/docs/publishing/confluence.html) or [Powerpoint](https://quarto.org/docs/presentations/powerpoint.html)! 
+- [Quarto Gallery](https://quarto.org/docs/gallery/) for inspirations
+
+::: {.notes}
+- simplifies document organization and code execution
+- (Confluence Cloud only) 
+- interactivity with shiny, htmlwidgets
+- can do diagrams, shiny, etc etc
+- re-use content with includes and variables 
+::: 
+
+## Batman plot
+
+::: {.panel-tabset}
+
+## Element 1
+
+```{r}
+require(ggplot2)
+
+f1 <- function(x) {
+    y1 <- 3*sqrt(1-(x/7)^2)
+    y2 <- -3*sqrt(1-(x/7)^2)
+    y <- c(y1,y2)
+    d <- data.frame(x=x,y=y)
+    d <- d[d$y > -3*sqrt(33)/7,]
+    return(d)
+}
+
+x1 <- c(seq(3, 7, 0.001), seq(-7, -3, 0.001))
+d1 <- f1(x1)
+p1 <- ggplot(d1,aes(x,y)) + geom_point(color="red")
+
+x2 <- seq(-4,4, 0.001)
+y2 <- abs(x2/2)-(3*sqrt(33)-7)*x2^2/112-3 + sqrt(1-(abs(abs(x2)-2)-1)^2)
+
+d2 <- data.frame(x2=x2, y2=y2)
+p2 <- p1 + geom_point(data=d2, aes(x=x2,y=y2), color="yellow")
+
+x3 <- c(seq(0.75,1,0.001), seq(-1,-0.75,0.001))
+y3 <- 9-8*abs(x3)
+#p3 <- p2+geom_point(aes(x=x3,y=y3), color="green")
+d3 <- data.frame(x3=x3, y3=y3)
+p3 <- p2+geom_point(data=d3, aes(x=x3,y=y3), color="green")
+
+x4 <- c(seq(0.5,0.75,0.001), seq(-0.75,-0.5,0.001))
+y4 <- 3*abs(x4)+0.75
+#p4 <- p3+geom_point(aes(x=x4,y=y4), color="steelblue")
+d4 <- data.frame(x4=x4,y4=y4)
+p4 <- p3+geom_point(data=d4, aes(x=x4,y=y4), color="steelblue")
+
+x5 <- seq(-0.5,0.5,0.001)
+y5 <- rep(2.25,length(x5))
+#p5 <- p4+geom_point(aes(x=x5,y=y5))
+d5 <- data.frame(x5=x5,y5=y5)
+p5 <- p4+geom_point(data=d5, aes(x=x5,y=y5))
+
+x6 <- c(seq(-3,-1,0.001), seq(1,3,0.001))
+y6 <- 6 * sqrt(10)/7 +
+    (1.5 - 0.5 * abs(x6)) * sqrt(abs(abs(x6)-1)/(abs(x6)-1)) -
+    6 * sqrt(10) * sqrt(4-(abs(x6)-1)^2)/14
+#p6 <- p5+geom_point(aes(x=x6,y=y6), colour="blue")
+d6 <- data.frame(x6=x6,y6=y6)
+p6 <- p5+geom_point(data=d6,aes(x=x6,y=y6), colour="blue")
+
+p <- p6+theme_bw()
+print(p)
+```
+
+## Element 2
+
+:::
+
+
+
+::: {.notes}
+https://charlotte-ngs.github.io/BatmanPlot/BatmanPlotPost.html
+https://guangchuangyu.github.io/2011/08/the-batman-equation/
+:::
+
+
+## Live Demo - an RMarkdown Report
+
+http://analytics.bi.bluebyte.ubisoft.org:3838/reports/Anno1800/anno1800_special_features.html
+
+
+# Downsides
+
+- Markdown is simple, but "frills" can quickly become complex 
+- Learning curve for non-programming-leaned users 
+- Discoverability and interaction
+  - PPT (and tableau01/) are the de-facto standards 
+- Not suited for all tasks
+  - great for data science and exploration
+  - less so for multi-user dashboards and "corporate" content 
+  
+
+# Conclusion 
+
+::: {.incremental}
+- Nobody (tool) is perfect 
+- ... but why not try something new and different? 
+:::
+
+
+# Welcome to the rabbit hole!
+
+- [asciidoc](https://asciidoc.org/) 
+- [org-mode](https://orgmode.org/) 
+
+::: {.notes}
+Org-mode is a being of unlimited power and I am staring into the Abyss of possibility and I don't even know where to start
+:::
+
+
+# Q&A
+
+
+
+
