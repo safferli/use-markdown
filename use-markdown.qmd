@@ -17,10 +17,12 @@ format:
     footer: "[Use Markdown. F--- Powerpoint.](https://gitlab-ncsa.ubisoft.org/csafferling/use-markdown)"
 ---
 
-# Introduction {background-image="img/rabbit-hole.png" background-position="90% 90%" background-size="30%"}
+# Introduction {background-image="img/data-analyst-swords.png" background-position="90% 90%" background-size="30%"}
 
+::: {.incremental}
 - Ubisoft "works" on Powerpoint and Tableau
 - However, you need not be constrained by these! 
+:::
 
 ::: {.notes}
 - if you are used to coding your graphs, you will forever feel constrained when using a graphical solution 
@@ -50,15 +52,14 @@ https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-us
 :::
 
 
-# Separate content and design 
-
-- Improved reproducibility
-- Enhanced collaboration
-- Version Control simplicity
-- Easy debugging and troubleshooting
-- Streamlined documentation
+# Separate content & design {background-image="img/separate-content.png" background-position="90% 90%" background-size="30%"}
+ 
+- Improved reproducibility and collaboration
+- Version Control and debugging
 - Real-time updates and interactivity
+- Streamlined documentation
 - Future-proof
+- Enforces good practices 
 
 ::: {.notes}
 - reproducibility
@@ -82,71 +83,74 @@ https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-us
 - future-proofing 
   - Keeping code and data together ensures your projects remain accessible and maintainable in the long term.
   - Avoids dependencies on specific software versions or proprietary formats.
-
+  
 :::
 
 
-## Limitations of traditional tools
+# Limitations of traditional tools {background-image="img/analyst-chains.png" background-position="90% 90%" background-size="30%"}
 
-- no separation of content and design 
+- WYSIWYIG
+  - no separation of content and design 
+  - import/export limitations, especially in automation 
 - not "git-able"
   - no `git blame`: difficulty of tracking changes  
-  - risk of data loss
   - loss of collaboration efficiency 
   - no code review 
-- import/export limitations, especially in automation 
+  - risk of data loss
 
 
-## Powerpoint Limitations
+## Powerpoint Limitations {background-image="img/man-presenting-world.png" background-position="90% 90%" background-size="30%"}
 
-1. Static: limited interactivity 
-4. Design constraints 
-2. Version Control (beyond M365)
-5. Export Challenges
+- Static: limited interactivity 
+- Design constraints 
+- Version Control (beyond M365)
+- Export challenges
 
 ::: {.notes}
 - design: always looks like powerpoint
   - to be fair: Rmarkdown always looks bootstrap-y (or whatever CSS you use)
-  - but: power of the pretty, everyone thinks they can do Excel and Powerpoint!
+  - but: *power of the pretty*, everyone thinks they can do Excel and Powerpoint!
 - VC: the power of `git blame`! 
 
 ::: 
 
 
-## Tableau limitations
+## Tableau limitations {background-image="img/woman-presenting.png" background-position="90% 90%" background-size="30%"}
 
-2. It's expensive 
-3. Limited customization beyond built-in options 
-4. Data size constraints
-5. Collaboration difficulties
+- Limited customization beyond built-in options 
+- Data size constraints
+- Collaboration difficulties
+- It's expensive 
 
 
-# Markdown-based formats
+# Markdown-based formats {background-image="img/person-pointing.png" background-position="90% 90%" background-size="30%"}
 
 - Markdown, RMarkdown, Jupyter, Org-mode, oh my! 
-- Simple syntax 
-- Text-editor-friendly  
+- Simple syntax, text-editor-friendly  
 - [Convert](https://pandoc.org/) to a plethora of output formats (HTML, PDF, etc.)
-- RMarkdown (or Jupyter): combines R code and Markdown
-  - create interactive reports (html), dashboards (shiny), and presentations (reveal.js)
+- RMarkdown (or Jupyter): interweaves code and text
+  - create interactive reports (html)
+  - dashboards (shiny)
+  - presentations (reveal.js)
 
 ::: {.notes}
 - Introduce Markdown as a lightweight, versatile alternative
 - Improved collaboration, version control, and reproducibility
 - Enhanced flexibility, interactivity, and integration
-- separation of content and design/style 
+- Separation of content and design/style 
 
 :::
 
 
-# Quarto
+# Quarto {background-image="img/reading-tome.png" background-position="90% 90%" background-size="30%"}
 
 - [Quarto - The next level of document authoring](https://quarto.org/)
-  - See lots of documentation at [RConf 2022: Getting started with Quarto](https://rstudio-conf-2022.github.io/get-started-quarto/)
+  - [RConf 2022: Getting started with Quarto](https://rstudio-conf-2022.github.io/get-started-quarto/)
+  - plain text file that can be rendered to many different formats
 - reproducible, dynamic content 
   - Python, R, Julia, Observable (D3 js)
 - automation: code-first approach
-- export to [Confluence](https://quarto.org/docs/publishing/confluence.html) or [Powerpoint](https://quarto.org/docs/presentations/powerpoint.html)! 
+- export to e.g. [Confluence](https://quarto.org/docs/publishing/confluence.html) or [Powerpoint](https://quarto.org/docs/presentations/powerpoint.html)! 
 - [Quarto Gallery](https://quarto.org/docs/gallery/) for inspirations
 
 ::: {.notes}
@@ -157,7 +161,9 @@ https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-us
 - re-use content with includes and variables 
 ::: 
 
-## Batman plot
+## Include data and plots {background-image="img/batman-data.png" background-position="95% 95%" background-size="20%"}
+
+. . . 
 
 ::: {.panel-tabset}
 ## Plot
@@ -180,24 +186,36 @@ https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-us
 [https://guangchuangyu.github.io/2011/08/the-batman-equation/](https://guangchuangyu.github.io/2011/08/the-batman-equation/)
 :::
 
+## Report minimal example
 
-## Live Demo - an RMarkdown Report
+::: {.panel-tabset}
+## Code
+```{r}
+#| echo: true
+#| eval: false
+#| file: minimal-example.qmd
+```
+## HTML
+![](img/minimal-example.png){fig-align="center" width=800}
+:::
 
-http://analytics.bi.bluebyte.ubisoft.org:3838/reports/Anno1800/anno1800_special_features.html
+## Live Demo - an RMarkdown Report {background-image="img/rabbit-hole2.png" background-position="90% 90%" background-size="30%"}
+
+- [Anno 1800 special features report](http://analytics.bi.bluebyte.ubisoft.org:3838/reports/Anno1800/anno1800_special_features.html)
 
 
-# Downsides
+# Downsides {background-image="img/forlorn.png" background-position="90% 90%" background-size="30%"}
 
 - Markdown is simple, but "frills" can quickly become complex 
 - Learning curve for non-programming-leaned users 
 - Discoverability and interaction
-  - PPT (and tableau01/) are the de-facto standards 
+  - PPT (and [tableau01/](https://tableau01/)) are the de-facto standards 
 - Not suited for all tasks
   - great for data science and exploration
   - less so for multi-user dashboards and "corporate" content 
   
 
-# Conclusion 
+# Conclusion {background-image="img/something-new.png" background-position="90% 90%" background-size="30%"}
 
 ::: {.incremental}
 - Nobody (tool) is perfect 
@@ -205,7 +223,7 @@ http://analytics.bi.bluebyte.ubisoft.org:3838/reports/Anno1800/anno1800_special_
 :::
 
 
-# Welcome to the rabbit hole!
+# Welcome to the rabbit hole! {background-image="img/rabbit-hole.png" background-position="90% 90%" background-size="30%"}
 
 - [asciidoc](https://asciidoc.org/) 
 - [org-mode](https://orgmode.org/) 
@@ -215,7 +233,7 @@ Org-mode is a being of unlimited power and I am staring into the Abyss of possib
 :::
 
 
-# Q&A
+# Q&A {background-image="img/woman-mic.png" background-position="90% 90%" background-size="30%"}
 
 
 
