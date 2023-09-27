@@ -1,0 +1,26 @@
+/*-- scss:defaults --*/
+
+$font-family-sans-serif: "UbisoftSans-Regular";
+/* $font-family-monospace: "Lato";
+$bs-body-font-family: "Lato"; */
+$web-font-path: "No";
+
+/*-- scss:rules --*/
+
+/* lato-regular - latin-ext_latin */
+@font-face {
+  font-display: swap;
+  font-family: "Ubisoft";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/UbisoftSans-Regular.woff2") format("woff2");
+}
+
+/* lato-700 - latin-ext_latin */
+@font-face {
+  font-display: swap;
+  font-family: "UbisoftBold";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./fonts/UbisoftSans-Bold.woff2") format("woff2");
+}

@@ -8,7 +8,7 @@ title-slide-attributes:
 author: "Christoph Safferling"
 format: 
   revealjs:
-    theme: simple
+    theme: [simple, ubisoft.css]
     smaller: true
     embed-resources: true
     navigation-mode: vertical
@@ -99,7 +99,7 @@ https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-us
   - risk of data loss
 
 
-## Powerpoint Limitations {background-image="img/man-presenting-world.png" background-position="90% 90%" background-size="30%"}
+## Powerpoint limitations {background-image="img/man-presenting-world.png" background-position="90% 90%" background-size="30%"}
 
 - Static: limited interactivity 
 - Design constraints 
@@ -186,20 +186,21 @@ https://stackoverflow.com/questions/75464776/how-to-override-the-default-font-us
 [https://guangchuangyu.github.io/2011/08/the-batman-equation/](https://guangchuangyu.github.io/2011/08/the-batman-equation/)
 :::
 
-## Report minimal example
+## Minimal example {background-image="img/man-presenting.png" background-position="98% 90%" background-size="30%"}
 
 ::: {.panel-tabset}
+## HTML
+![](img/minimal-example.png){fig-align="center" width=800}
+
 ## Code
 ```{r}
 #| echo: true
 #| eval: false
 #| file: minimal-example.qmd
 ```
-## HTML
-![](img/minimal-example.png){fig-align="center" width=800}
 :::
 
-## Live Demo - an RMarkdown Report {background-image="img/rabbit-hole2.png" background-position="90% 90%" background-size="30%"}
+## Live Demo - an RMarkdown Report {background-image="img/live-demonstration.png" background-position="90% 90%" background-size="30%"}
 
 - [Anno 1800 special features report](http://analytics.bi.bluebyte.ubisoft.org:3838/reports/Anno1800/anno1800_special_features.html)
 
