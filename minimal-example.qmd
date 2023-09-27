@@ -20,8 +20,8 @@ Is *super* easy. You can learn it in **5 minutes**!
 
 ## Code
 
-'''{r}
+```{r}
 1 + 1
-'''
+``` 
 
 You can also do in-line code calculations, for instance today is `r Sys.Date()`. 

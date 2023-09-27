@@ -5809,33 +5809,37 @@ display:block!important;
 </div>
 <div id="tabset-2-2">
 <div class="cell" data-file="minimal-example.qmd">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="sc">---</span></span>
-<span id="cb2-2"><a href="#cb2-2"></a>title<span class="sc">:</span> <span class="st">&quot;Quarto minimal example&quot;</span></span>
-<span id="cb2-3"><a href="#cb2-3"></a>author<span class="sc">:</span> <span class="st">&quot;Christoph&quot;</span></span>
-<span id="cb2-4"><a href="#cb2-4"></a>format<span class="sc">:</span> html</span>
-<span id="cb2-5"><a href="#cb2-5"></a><span class="sc">---</span></span>
-<span id="cb2-6"><a href="#cb2-6"></a></span>
-<span id="cb2-7"><a href="#cb2-7"></a><span class="co"># Quarto</span></span>
-<span id="cb2-8"><a href="#cb2-8"></a></span>
-<span id="cb2-9"><a href="#cb2-9"></a>Quarto enables you to weave together content and executable code into a </span>
-<span id="cb2-10"><a href="#cb2-10"></a>finished document. To learn more about Quarto see <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>quarto.org<span class="sc">&gt;</span>.</span>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a><span class="co">#| eval: false</span></span>
+<span id="cb2-3"><a href="#cb2-3"></a><span class="co">#| file: minimal-example.qmd</span></span>
+<span id="cb2-4"><a href="#cb2-4"></a><span class="sc">---</span></span>
+<span id="cb2-5"><a href="#cb2-5"></a>title<span class="sc">:</span> <span class="st">&quot;Quarto minimal example&quot;</span></span>
+<span id="cb2-6"><a href="#cb2-6"></a>author<span class="sc">:</span> <span class="st">&quot;Christoph&quot;</span></span>
+<span id="cb2-7"><a href="#cb2-7"></a>format<span class="sc">:</span> html</span>
+<span id="cb2-8"><a href="#cb2-8"></a><span class="sc">---</span></span>
+<span id="cb2-9"><a href="#cb2-9"></a></span>
+<span id="cb2-10"><a href="#cb2-10"></a><span class="co"># Quarto</span></span>
 <span id="cb2-11"><a href="#cb2-11"></a></span>
-<span id="cb2-12"><a href="#cb2-12"></a><span class="co"># Markdown</span></span>
-<span id="cb2-13"><a href="#cb2-13"></a></span>
-<span id="cb2-14"><a href="#cb2-14"></a>Is <span class="sc">*</span>super<span class="sc">*</span> easy. You can learn it <span class="cf">in</span> <span class="sc">**</span><span class="dv">5</span> minutes<span class="sc">**!</span> </span>
-<span id="cb2-15"><a href="#cb2-15"></a></span>
-<span id="cb2-16"><a href="#cb2-16"></a><span class="do">## Headers</span></span>
-<span id="cb2-17"><a href="#cb2-17"></a></span>
-<span id="cb2-18"><a href="#cb2-18"></a><span class="sc">-</span> bulleted</span>
-<span id="cb2-19"><a href="#cb2-19"></a><span class="sc">-</span> lists</span>
+<span id="cb2-12"><a href="#cb2-12"></a>Quarto enables you to weave together content and executable code into a </span>
+<span id="cb2-13"><a href="#cb2-13"></a>finished document. To learn more about Quarto see <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>quarto.org<span class="sc">&gt;</span>.</span>
+<span id="cb2-14"><a href="#cb2-14"></a></span>
+<span id="cb2-15"><a href="#cb2-15"></a><span class="co"># Markdown</span></span>
+<span id="cb2-16"><a href="#cb2-16"></a></span>
+<span id="cb2-17"><a href="#cb2-17"></a>Is <span class="sc">*</span>super<span class="sc">*</span> easy. You can learn it <span class="cf">in</span> <span class="sc">**</span><span class="dv">5</span> minutes<span class="sc">**!</span> </span>
+<span id="cb2-18"><a href="#cb2-18"></a></span>
+<span id="cb2-19"><a href="#cb2-19"></a><span class="do">## Headers</span></span>
 <span id="cb2-20"><a href="#cb2-20"></a></span>
-<span id="cb2-21"><a href="#cb2-21"></a><span class="do">## Code</span></span>
-<span id="cb2-22"><a href="#cb2-22"></a></span>
-<span id="cb2-23"><a href="#cb2-23"></a><span class="st">&#39;&#39;&#39;{r}</span></span>
-<span id="cb2-24"><a href="#cb2-24"></a><span class="st">1 + 1</span></span>
-<span id="cb2-25"><a href="#cb2-25"></a><span class="st">&#39;&#39;&#39;</span></span>
-<span id="cb2-26"><a href="#cb2-26"></a></span>
-<span id="cb2-27"><a href="#cb2-27"></a>You can also do <span class="cf">in</span><span class="sc">-</span>line code calculations, <span class="cf">for</span> instance today is <span class="st">`</span><span class="at">r Sys.Date()</span><span class="st">`</span>. </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-21"><a href="#cb2-21"></a><span class="sc">-</span> bulleted</span>
+<span id="cb2-22"><a href="#cb2-22"></a><span class="sc">-</span> lists</span>
+<span id="cb2-23"><a href="#cb2-23"></a></span>
+<span id="cb2-24"><a href="#cb2-24"></a><span class="do">## Code</span></span>
+<span id="cb2-25"><a href="#cb2-25"></a></span>
+<span id="cb2-26"><a href="#cb2-26"></a><span class="st">```</span><span class="at">{r}</span></span>
+<span id="cb2-27"><a href="#cb2-27"></a><span class="at">1 + 1</span></span>
+<span id="cb2-28"><a href="#cb2-28"></a><span class="st">```</span> </span>
+<span id="cb2-29"><a href="#cb2-29"></a></span>
+<span id="cb2-30"><a href="#cb2-30"></a>You can also do <span class="cf">in</span><span class="sc">-</span>line code calculations, <span class="cf">for</span> instance today is <span class="st">`</span><span class="at">r Sys.Date()</span><span class="st">`</span>. </span>
+<span id="cb2-31"><a href="#cb2-31"></a><span class="in">```</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 </div>
